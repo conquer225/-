@@ -1,0 +1,241 @@
+# ϵͳʱ��Լ��
+create_clock -period 20.000 -name sys_clk -waveform {0.000 10.000} [get_ports sys_clk]
+set_location_assignment PIN_AB12 -to sys_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sys_clk
+set_instance_assignment -name ENABLE_BUS_HOLD_CIRCUITRY OFF -to sys_clk
+
+# SDRAMʱ��Լ������
+create_clock -period 8.000 -name clk_125m -waveform {0.000 5.000} [get_ports clk_125m]
+create_generated_clock -name clk_125m_shift \
+  -source [get_ports clk_125m] \
+  -phase 225.000 \
+  [get_ports clk_125m_shift]  # ���� clk_125m_shift ��������˿ڵ��ź�
+
+# ����ͷʱ��Լ��
+create_clock -period 40.000 -name clk_25m -waveform {0.000 20.000} [get_ports clk_25m]
+create_clock -period 20.000 -name clk_50m -waveform {0.000 10.000} [get_ports clk_50m]
+create_clock -period 41.667 -name ov5640_xclk -waveform {0.000 20.833} [get_ports ov5640_xclk]
+
+create_clock -period 13.3 -name clk_74m -waveform {0.000 6.650} [get_ports clk_74m]
+create_clock -period 13.3 -name hdmi_clk -waveform {0.000 6.650} [get_ports hdmi_clk]
+# ϵͳ��λ�ź�Լ��
+set_location_assignment PIN_B18 -to sys_rst_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sys_rst_n
+set_instance_assignment -name PULL_UP_RESISTOR ON -to sys_rst_n
+
+# ����ͷ�ӿ��ź�Լ��
+## ����ͷʱ���ź�
+set_location_assignment PIN_K17 -to ov5640_pclk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_pclk
+
+## ����ͷ�ⲿʱ���ź�
+set_location_assignment PIN_L17 -to ov5640_xclk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_xclk
+
+## ����ͷͬ���ź�
+set_location_assignment PIN_R16 -to ov5640_vsync
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_vsync
+
+## ����ͷ������Ч�ź�
+set_location_assignment PIN_R19 -to ov5640_href
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_href
+
+## ����ͷ�����ź�
+set_location_assignment PIN_V19 -to ov5640_data[0]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[0]
+set_location_assignment PIN_Y20 -to ov5640_data[1]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[1]
+set_location_assignment PIN_P18 -to ov5640_data[2]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[2]
+set_location_assignment PIN_R17 -to ov5640_data[3]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[3]
+set_location_assignment PIN_Y19 -to ov5640_data[4]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[4]
+set_location_assignment PIN_AB19 -to ov5640_data[5]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[5]
+set_location_assignment PIN_T18 -to ov5640_data[6]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[6]
+set_location_assignment PIN_P19 -to ov5640_data[7]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_data[7]
+
+## ����ͷ��λ�ź�
+set_location_assignment PIN_AB20 -to ov5640_rst_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_rst_n
+
+## ����ͷ��Դ�ź�
+set_location_assignment PIN_V20 -to ov5640_pwdn
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to ov5640_pwdn
+
+## ����ͷSCCB�ӿ��ź�
+set_location_assignment PIN_R15 -to sccb_scl
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sccb_scl
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to sccb_scl
+
+set_location_assignment PIN_P17 -to sccb_sda
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sccb_sda
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to sccb_sda
+set_instance_assignment -name PULL_UP_RESISTOR ON -to sccb_scl
+set_instance_assignment -name PULL_UP_RESISTOR ON -to sccb_sda
+
+# SDRAM�ӿ��ź�Լ��
+## SDRAMʱ���ź�
+set_location_assignment PIN_P3 -to sdram_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_clk
+set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to sdram_clk
+
+## SDRAMʱ��ʹ���ź�
+set_location_assignment PIN_N4 -to sdram_cke
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_cke
+
+## SDRAMƬѡ�ź�
+set_location_assignment PIN_T1 -to sdram_cs_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_cs_n
+
+## SDRAM�е�ַ�ź�
+set_location_assignment PIN_R1 -to sdram_ras_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_ras_n
+
+## SDRAM�е�ַ�ź�
+set_location_assignment PIN_P2 -to sdram_cas_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_cas_n
+
+## SDRAM����д�ź�
+set_location_assignment PIN_P1 -to sdram_we_n
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_we_n
+
+## SDRAM Bank��ַ�ź�
+set_location_assignment PIN_T2 -to sdram_ba[0]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_ba[0]
+set_location_assignment PIN_U1 -to sdram_ba[1]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_ba[1]
+
+## SDRAM ��ַ�ź�
+set_location_assignment PIN_R4 -to sdram_addr[0]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[0]
+set_location_assignment PIN_T3 -to sdram_addr[1]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[1]
+set_location_assignment PIN_T4 -to sdram_addr[2]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[2]
+set_location_assignment PIN_U3 -to sdram_addr[3]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[3]
+set_location_assignment PIN_T6 -to sdram_addr[4]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[4]
+set_location_assignment PIN_V3 -to sdram_addr[5]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[5]
+set_location_assignment PIN_V1 -to sdram_addr[6]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[6]
+set_location_assignment PIN_Y1 -to sdram_addr[7]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[7]
+set_location_assignment PIN_Y2 -to sdram_addr[8]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[8]
+set_location_assignment PIN_AB2 -to sdram_addr[9]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[9]
+set_location_assignment PIN_R3 -to sdram_addr[10]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[10]
+set_location_assignment PIN_AB3 -to sdram_addr[11]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[11]
+set_location_assignment PIN_AA4 -to sdram_addr[12]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_addr[12]
+
+## SDRAM �����ź�
+set_location_assignment PIN_U6 -to sdram_dq[0]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[0]
+set_location_assignment PIN_T8 -to sdram_dq[1]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[1]
+set_location_assignment PIN_R7 -to sdram_dq[2]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[2]
+set_location_assignment PIN_R8 -to sdram_dq[3]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[3]
+set_location_assignment PIN_U8 -to sdram_dq[4]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[4]
+set_location_assignment PIN_T7 -to sdram_dq[5]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[5]
+set_location_assignment PIN_P7 -to sdram_dq[6]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[6]
+set_location_assignment PIN_P5 -to sdram_dq[7]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[7]
+set_location_assignment PIN_U4 -to sdram_dq[8]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[8]
+set_location_assignment PIN_W3 -to sdram_dq[9]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[9]
+set_location_assignment PIN_W4 -to sdram_dq[10]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[10]
+set_location_assignment PIN_Y3 -to sdram_dq[11]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[11]
+set_location_assignment PIN_Y4 -to sdram_dq[12]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[12]
+set_location_assignment PIN_AB4 -to sdram_dq[13]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[13]
+set_location_assignment PIN_V5 -to sdram_dq[14]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[14]
+set_location_assignment PIN_AA2 -to sdram_dq[15]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to sdram_dq[15]
+
+# HDMI�ӿ��ź�Լ��
+## HDMI I2C����
+set_location_assignment PIN_AA20 -to hdmi_sda
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_sda
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hdmi_sda
+
+set_location_assignment PIN_AB21 -to hdmi_scl
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_scl
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hdmi_scl
+
+## HDMIʱ���ź�
+set_location_assignment PIN_M18 -to hdmi_clk
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_clk
+
+## HDMIͬ���ź�
+set_location_assignment PIN_R20 -to hdmi_hs
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_hs
+
+set_location_assignment PIN_B22 -to hdmi_vs
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_vs
+
+## HDMI����ʹ���ź�
+set_location_assignment PIN_M21 -to hdmi_de
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_de
+
+## HDMI 24λ�����ź�
+set_location_assignment PIN_J22   -to hdmi_d[0]
+set_location_assignment PIN_T19   -to hdmi_d[1]
+set_location_assignment PIN_V18   -to hdmi_d[2]
+set_location_assignment PIN_V17   -to hdmi_d[3]
+set_location_assignment PIN_M22   -to hdmi_d[4]
+set_location_assignment PIN_N22   -to hdmi_d[5]
+set_location_assignment PIN_P21   -to hdmi_d[6]
+set_location_assignment PIN_P22   -to hdmi_d[7]
+set_location_assignment PIN_R22   -to hdmi_d[8]
+set_location_assignment PIN_T22   -to hdmi_d[9]
+set_location_assignment PIN_T21   -to hdmi_d[10]
+set_location_assignment PIN_T20   -to hdmi_d[11]
+set_location_assignment PIN_K21   -to hdmi_d[12]
+set_location_assignment PIN_K22   -to hdmi_d[13]
+set_location_assignment PIN_U22   -to hdmi_d[14]
+set_location_assignment PIN_V22   -to hdmi_d[15]
+set_location_assignment PIN_V21   -to hdmi_d[16]
+set_location_assignment PIN_W22   -to hdmi_d[17]
+set_location_assignment PIN_U20   -to hdmi_d[18]
+set_location_assignment PIN_Y22   -to hdmi_d[19]
+set_location_assignment PIN_W20   -to hdmi_d[20]
+set_location_assignment PIN_AA22  -to hdmi_d[21]
+set_location_assignment PIN_Y21   -to hdmi_d[22]
+set_location_assignment PIN_AA21  -to hdmi_d[23]
+
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_d
+
+## HDMI复位信号
+set_location_assignment PIN_B21 -to hdmi_nreset
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to hdmi_nreset
+
+# LED指示灯 (低电平点亮)
+# LED1=红灯  LED2=绿灯  LED3=黄灯  LED4=未检测
+set_location_assignment PIN_F16 -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led[0]
+set_location_assignment PIN_F15 -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led[1]
+set_location_assignment PIN_J7  -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led[2]
+set_location_assignment PIN_H8  -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3V LVTTL" -to led[3]
+
